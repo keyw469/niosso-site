@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho de Compras Geek</title>
+  <!-- Estilo CSS embutido no arquivo HTML -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+    .pad {
+      padding-top: 140px;
+    }
+    .cart-container {
+
+      width: 80%;
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #000000;
+      margin-bottom: 20px;
+    }
+
+    .cart-items {
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      margin-bottom: 15px;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .item-image {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .item-details {
+      flex: 1;
+      margin-left: 15px;
+    }
+
+    .item-name {
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    .item-price {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .item-quantity {
+      display: flex;
+      align-items: center;
+    }
+
+    .quantity-btn {
+      background-color: #9d92fc;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 5px;
+      margin: 0 5px;
+    }
+
+    .remove-item {
+      background-color: #ffaa3c;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 5px;
+    }
+
+    .remove-item:hover {
+      background-color: #ff4800;
+    }
+
+    .cart-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2rem;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+    }
+
+    .total {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .checkout-btn {
+      background-color: #6a00c0;;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .checkout-btn:hover {
+      background-color: #50048f;;
+    }
+  </style>
+</head>
+<body>
+<div class="pad">
+  <div class="cart-container">
+    <h1 class="cart-title">Carrinho de Compras</h1>
+    
+    <div class="cart-items">
+      <div class="cart-item">
+        <!-- Espaço para a imagem do produto -->
+        <img src="https://acdn-us.mitiendanube.com/stores/004/439/088/products/funko-pop-heroes-dc-super-heroes-batman-80th-anniversary-batman-01-super-sized-19-quot-img_97062_1-bb6083dfc90bd782b517136313635217-480-0.webp" alt="Produto 1" class="item-image">
+        <div class="item-details">
+          <h3 class="item-name">Funko Pop! Batman</h3>
+          <p class="item-price">R$ 179,90</p>
+        </div>
+        <div class="item-quantity">
+          <button class="quantity-btn">-</button>
+          <span class="quantity">1</span>
+          <button class="quantity-btn">+</button>
+        </div>
+        <button class="remove-item">Remover</button>
+      </div>
+
+      <div class="cart-item">
+        <!-- Espaço para a imagem do produto -->
+        <img src="https://livrariascuritiba.vteximg.com.br/arquivos/ids/2158324-1000-1000/lv508267_1.jpg?v=638332248798200000" alt="Produto 2" class="item-image">
+        <div class="item-details">
+          <h3 class="item-name"> Terra das Gemas </h3>
+          <p class="item-price">R$ 39,90</p>
+        </div>
+        <div class="item-quantity">
+          <button class="quantity-btn">-</button>
+          <span class="quantity">1</span>
+          <button class="quantity-btn">+</button>
+        </div>
+        <button class="remove-item">Remover</button>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <p class="total">Total: <span>R$ 219,80</span></p>
+      <button class="checkout-btn">Finalizar Compra</button>
+    </div>
+  </div>
+  </div>
+</body>

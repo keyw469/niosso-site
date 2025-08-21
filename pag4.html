@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações </title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8f8f8;
+    }
+.pad{
+        padding-top: 140px;
+    }
+    .settings-container {
+      width: 100%;
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+    }
+
+    .settings-header {
+      background-color: #9d92fc;;
+      color: #ffffff;
+      padding: 15px;
+      border-radius: 8px 8px 0 0;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .settings-section {
+      margin-top: 20px;
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .settings-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .section-description {
+      font-size: 1rem;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      background-color: #f1f1f1;
+    }
+
+    .option-label {
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .option-switch {
+      display: flex;
+      align-items: center;
+    }
+
+    .switch-input {
+      width: 40px;
+      height: 20px;
+      background-color: #ddd;
+      border-radius: 20px;
+      position: relative;
+      transition: background-color 0.3s;
+    }
+
+    .switch-input input {
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      cursor: pointer;
+    }
+
+    .switch-input .slider {
+      width: 18px;
+      height: 18px;
+      background-color: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      transition: transform 0.3s;
+    }
+
+    .switch-input input:checked + .slider {
+      transform: translateX(20px);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    .save-btn {
+      background-color: #6a00c0;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .save-btn:hover {
+      background-color: #50048f;
+    }
+  </style>
+</head>
+<body>
+<div class="pad">
+  <div class="settings-container">
+    <div class="settings-header">
+      Configurações da Conta
+    </div>
+
+    <div class="settings-section">
+      <div class="section-title">Perfil</div>
+      <div class="section-description">Atualize suas informações pessoais, como nome, e-mail e foto de perfil.</div>
+      <div class="option">
+        <div class="option-label">Nome</div>
+        <div class="option-value">Petelgeuse Romanee-Conti</div>
+      </div>
+      <div class="option">
+        <div class="option-label">E-mail</div>
+        <div class="option-value">geuseconti@gmail.com</div>
+      </div>
+      <div class="option">
+        <div class="option-label">Foto de Perfil</div>
+        <button class="save-btn">Alterar Foto</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="section-title">Notificações</div>
+      <div class="section-description">Gerencie as notificações que você recebe da plataforma.</div>
+      <div class="option">
+        <div class="option-label">Receber notificações de vendas</div>
+        <div class="option-switch">
+          <label class="switch-input">
+            <input type="checkbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="option">
+        <div class="option-label">Receber e-mails promocionais</div>
+        <div class="option-switch">
+          <label class="switch-input">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="section-title">Segurança</div>
+      <div class="section-description">Ajuste suas configurações de segurança, como senha e autenticação de dois fatores.</div>
+      <div class="option">
+        <div class="option-label">Alterar Senha</div>
+        <button class="save-btn">Alterar Senha</button>
+      </div>
+      <div class="option">
+        <div class="option-label">Autenticação de 2 Fatores</div>
+        <div class="option-switch">
+          <label class="switch-input">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="save-btn">Salvar Alterações</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

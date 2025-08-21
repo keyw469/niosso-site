@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chat com Vendedores</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .pad{
+        padding-top: 140px;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+    }
+    #chat-container {
+      flex: 1;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .message {
+      max-width: 75%;
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-size: 1rem;
+      line-height: 1.3;
+      word-wrap: break-word;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+      display: inline-block;
+    }
+    .message.vendedor {
+      background-color: #c5eaff;
+      color: #111;
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+    }
+    .message.voce {
+      background-color: #c9c3ff;;
+      color: rgb(0, 0, 0);
+      align-self: flex-end;
+      border-bottom-right-radius: 0;
+    }
+    #input-container {
+      display: flex;
+      gap: 10px;
+    }
+    #input-message {
+      flex: 1;
+      font-size: 1rem;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: 1px solid #0011ff;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    #input-message:focus {
+      border-color: #6a00c0;
+      box-shadow: 0 0 5px rgb(100, 1, 87);
+    }
+    #send-btn {
+      background-color: #6a00c0;
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgb(100, 1, 87);
+      transition: background-color 0.3s ease;
+    }
+    #send-btn:hover {
+      background-color: #6a00c0;
+    }
+    /* Scrollbar estilizado para o container do chat */
+    #chat-container::-webkit-scrollbar {
+      width: 8px;
+    }
+    #chat-container::-webkit-scrollbar-thumb {
+      background-color: rgb(100, 1, 87);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="pad">
+  <h1>Chat com o Vendedor</h1>
+
+  <div id="chat-container" aria-live="polite" aria-relevant="additions" role="log">
+    <!-- Mensagens aparecerão aqui -->
+  </div>
+
+  <form id="chat-form" autocomplete="off" aria-label="Enviar mensagem para o vendedor">
+    <div id="input-container">
+      <input type="text" id="input-message" placeholder="Digite sua mensagem..." required aria-required="true" />
+      <button type="submit" id="send-btn" aria-label="Enviar mensagem">Enviar</button>
+    </div>
+  </form>
+
+  <script>
+    const chatContainer = document.getElementById('chat-container');
+    const chatForm = document.getElementById('chat-form');
+    const inputMessage = document.getElementById('input-message');
+
+    function scrollToBottom() {
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function addMessage(text, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.classList.add('message');
+      msgDiv.classList.add(sender);
+      msgDiv.textContent = text;
+      chatContainer.appendChild(msgDiv);
+      scrollToBottom();
+    }
+
+    // Simula resposta do vendedor com delay
+    function vendedorResponde() {
+      const respostas = [
+        "Olá! Como posso ajudar você hoje?",
+        "Temos esse produto em estoque, posso enviar mais informações.",
+        "Posso confirmar o prazo de entrega para você.",
+        "Obrigado pelo contato! Qualquer dúvida, estou à disposição.",
+        "Esse item está em promoção essa semana!",
+        "Posso ajudar com formas de pagamento também."
+      ];
+      const resposta = respostas[Math.floor(Math.random() * respostas.length)];
+      setTimeout(() => {
+        addMessage(resposta, 'vendedor');
+      }, 1500);
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = inputMessage.value.trim();
+      if (!msg) return;
+
+      addMessage(msg, 'voce');
+      inputMessage.value = '';
+      inputMessage.focus();
+
+      // Simula resposta vendedor
+      vendedorResponde();
+    });
+
+    // Mensagem de boas-vindas
+    addMessage("Olá! Bem-vindo ao chat. Como posso ajudar você?", "vendedor");
+  </script>
+</div>
+</body>
+</html>
